@@ -4,6 +4,8 @@ import logging
 import os
 from typing import Optional
 
+from .redact import redact
+
 logger = logging.getLogger(__name__)
 
 # 持久化文件名（隐藏文件，不会污染项目）
@@ -16,7 +18,7 @@ def save_report(target_dir: str, report: str) -> None:
     path = os.path.join(abs_dir, REPORT_FILE)
     try:
         with open(path, "w", encoding="utf-8") as f:
-            f.write(report + "\n")
+            f.write(redact(report) + "\n")
         logger.debug("审查报告已持久化到 %s", path)
     except OSError as e:
         # 持久化失败不影响本次审查

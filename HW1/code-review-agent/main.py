@@ -14,6 +14,7 @@ import sys
 from code_review_agent.agent import CodeReviewAgent
 from code_review_agent.config import Config
 from code_review_agent.memory import load_report, save_report
+from code_review_agent.redact import redact
 
 REVIEW_TASK_TEMPLATE = (
     "请审查以下目标：{target}。\n"
@@ -52,6 +53,7 @@ def cmd_review(args) -> None:
     print("Agent 思考中...")
     report = agent.run(user_task)
 
+    report = redact(report)
     print("\n" + "=" * 60 + "\n")
     print(report)
 

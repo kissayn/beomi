@@ -11,6 +11,8 @@ import py_compile
 import re
 import tempfile
 
+from .redact import redact
+
 logger = logging.getLogger(__name__)
 
 # 审查时跳过的目录（虚拟环境、版本控制、缓存等）
@@ -36,6 +38,8 @@ class Tools:
         return abs_path
 
     def _truncate(self, text: str) -> str:
+        # 脱敏后再截断，避免明文凭据进入上下文或日志
+        text = redact(text)
         if len(text) > self.output_limit:
             return text[: self.output_limit] + f"\n...[结果过长，已截断，共 {len(text)} 字符]"
         return text
